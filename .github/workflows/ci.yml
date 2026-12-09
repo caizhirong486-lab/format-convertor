@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # e2e 冒烟是本项目唯一的 UI 路径验证（审计 §5.1：三个 P0 全部落在浏览器路径上，
+      # tsc/build 全绿也拦不住），所以 CI 必须真的跑它，而不是只跑类型检查。
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+
+      # typecheck + lint + format + 单元测试（黄金值 / 合成 NCM / 矩阵不变量）
+      # + build + e2e 冒烟
+      - run: npm test
+
+      # 同一套 e2e 再跑一遍跨域隔离环境：验证多线程 core 真的被选中并可用
+      # （coreSources 的判定有单测覆盖，但「mt core 能否真的完成转换」只能实测）
+      - name: E2E under COOP/COEP (multithread core)
+        run: node scripts/e2e-smoke.mjs --mt
+
+      # 部署前置门禁：不带 SITE_URL 时产物必然残留占位，这里用注入域名的方式验证
+      # 「构建 → 占位替换 → 拦截」这条链路本身是通的。
+      - name: Deploy placeholder gate
+        env:
+          SITE_URL: https://format-convertor.ci.test
+        run: |
+          npm run build
+          npm run check:deploy

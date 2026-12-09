@@ -1,0 +1,29 @@
+# 静态资源缓存 + 跨域隔离头（Netlify / Cloudflare Pages 识别；Vercel 走根目录 vercel.json）
+#
+# COOP/COEP 的作用：让页面 self.crossOriginIsolated 为 true，
+# 应用才会加载 @ffmpeg/core-mt（多线程转码，1.8~3.4 倍提速，审计 §2.3）。
+# 不加这两个头不会坏功能 —— loader 会自动回退同源单线程 core。
+#
+# 副作用要知道：
+#  1. COEP: require-corp 会拦掉所有没有 CORP 头的跨域子资源。本站资源全部同源，
+#     隔离环境下 loader 仅使用同源 mt 与同源 st 回退，不会发外部 CDN 请求。
+#  2. 别的站点将无法把本页嵌进 iframe（需要它们侧给 CORP/CORS）。工具站一般可接受。
+
+/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+  Cross-Origin-Resource-Policy: same-origin
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate

@@ -1,0 +1,10 @@
+dist/
+node_modules/
+public/
+# docs/ 是规格文档（site-spec / design-spec / content-plan / 审计报告），
+# 里面有大量手排的表格与代码块，交给 Prettier 重排只会增加阅读噪声
+docs/
+*.py
+*.swift
+*.command
+*.command.bak

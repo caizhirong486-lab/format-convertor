@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 全能格式转换 - sitemap.xml -->
+<!-- {{SITE_URL}} 由构建注入（SITE_URL 环境变量）；部署前检查脚本会拦截残留占位 -->
+<!-- 单页站：仅列根路径一条。lastmod 建议在每次发布构建时更新为当天日期 -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>{{SITE_URL}}/</loc>
+    <lastmod>__BUILD_DATE__</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

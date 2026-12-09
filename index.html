@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>全能格式转换 - 免费在线本地转换器，免上传 | 音频视频图片互转</title>
+    <meta
+      name="description"
+      content="全能格式转换支持 MP3/WAV/FLAC 音频互转、HEIC 转 JPG、视频转 MP4 与提取音频等 {{FORMAT_COUNT}} 种格式，全程浏览器本地处理，文件不上传服务器，免费、无水印、不限次数。拖入文件即刻转换。"
+    />
+    <meta
+      name="keywords"
+      content="格式转换,在线格式转换,本地转换工具,音频转换,视频转换,图片转换,HEIC转JPG,视频转MP4,提取音频,免费转换器,免上传"
+    />
+    <!-- 站点 URL 由 vite 在构建时注入（环境变量 SITE_URL），占位 {{SITE_URL}} 勿手改 -->
+    <link rel="canonical" href="{{SITE_URL}}/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="全能格式转换" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta
+      property="og:title"
+      content="全能格式转换 - 免费在线本地转换器，免上传 | 音频视频图片互转"
+    />
+    <meta
+      property="og:description"
+      content="MP3/WAV/FLAC 音频互转、HEIC 转 JPG、视频转 MP4 与提取音频，全程浏览器本地处理，文件不上传服务器，免费、无水印、不限次数。"
+    />
+    <meta property="og:url" content="{{SITE_URL}}/" />
+    <meta property="og:image" content="{{SITE_URL}}/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="全能格式转换 - 浏览器本地免费转换音频、视频、图片" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="{{SITE_URL}}/og-image.png" />
+    <meta name="twitter:title" content="全能格式转换 - 免费在线本地转换器，免上传" />
+    <meta
+      name="twitter:description"
+      content="MP3/WAV/FLAC 音频互转、HEIC 转 JPG、视频转 MP4，全程浏览器本地处理，文件不上传服务器。"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "全能格式转换",
+        "url": "{{SITE_URL}}/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "任意（现代浏览器）",
+        "description": "音频、视频、图片格式互转，全部在浏览器本地完成，文件不上传服务器。",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+        "featureList": [
+          "音频格式互转",
+          "HEIC 转 JPG",
+          "视频转 MP4 与 WebM",
+          "视频提取音频",
+          "批量转换",
+          "本地处理不上传"
+        ]
+      }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <style>
+      /* P2-34：JS/引擎加载期间（2MB JS + 32MB wasm）页面不是空白 */
+      #boot {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        min-height: 60vh;
+        color: #9aa4b2;
+        font:
+          14px/1.6 system-ui,
+          -apple-system,
+          sans-serif;
+      }
+      #boot .spin {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: 3px solid rgba(154, 164, 178, 0.25);
+        border-top-color: #4c8dff;
+        animation: boot-spin 0.8s linear infinite;
+      }
+      @keyframes boot-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+    <script>
+      // 首屏前恢复主题，避免闪烁（默认深色，跟随系统浅色偏好，用户手动选择优先）
+      (function () {
+        try {
+          var t = localStorage.getItem('fc-theme');
+          if (!t) {
+            t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          }
+          document.documentElement.dataset.theme = t;
+        } catch (e) {
+          /* ignore */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app">
+      <div id="boot">
+        <div class="spin"></div>
+        <div>正在加载转换引擎…</div>
+      </div>
+    </div>
+    <noscript>
+      <div
+        style="
+          padding: 24px;
+          font:
+            15px/1.7 system-ui,
+            sans-serif;
+        "
+      >
+        本工具依赖浏览器本地计算完成转换，需要启用 JavaScript。请开启后刷新页面。
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.ts" defer></script>
+  </body>
+</html>

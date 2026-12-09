@@ -1,0 +1,21 @@
+# 依赖
+node_modules/
+
+# 构建产物
+dist/
+
+# 由 scripts/copy-ffmpeg-core.mjs 从 node_modules 复制而来，属生成物（约 32MB）
+public/vendor/
+
+# 系统 / 编辑器 / Python 缓存
+.DS_Store
+*.log
+__pycache__/
+*.pyc
+
+# 工作区记忆与临时产物（不入库，勿删除）
+.workbuddy/
+.remember/
+
+# pack:mac 生成 icns 的中间目录（脚本自己会删，崩溃时兜住）
+.pack-mac-icon.iconset/

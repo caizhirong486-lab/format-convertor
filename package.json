@@ -1,0 +1,48 @@
+{
+  "name": "format-convertor",
+  "private": true,
+  "version": "1.0.0",
+  "license": "GPL-2.0-or-later",
+  "description": "全能格式转换 - 纯浏览器本地工具站（音频/视频/图片/HEIC）",
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/copy-ffmpeg-core.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/copy-ffmpeg-core.mjs",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "node scripts/e2e-smoke.mjs",
+    "test:e2e:ci": "npm run build && node scripts/e2e-smoke.mjs",
+    "test:mt": "npm run build && node scripts/e2e-smoke.mjs --mt",
+    "test:cancel": "node scripts/cancel-ffmpeg.e2e.mjs",
+    "pack:mac": "node scripts/pack-mac.mjs",
+    "check:deploy": "node scripts/check-deploy-placeholders.mjs",
+    "test:resize": "node scripts/image-resize.e2e.mjs",
+    "lint": "eslint src",
+    "lint:fix": "eslint src --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test:unit": "vitest run",
+    "test": "npm run typecheck && npm run lint && npm run format:check && npm run test:unit && npm run test:e2e:ci"
+  },
+  "dependencies": {
+    "@ffmpeg/core": "^0.12.6",
+    "@ffmpeg/ffmpeg": "^0.12.10",
+    "@ffmpeg/util": "^0.12.1",
+    "jszip": "^3.10.1",
+    "libheif-js": "^1.18.0"
+  },
+  "devDependencies": {
+    "@ffmpeg/core-mt": "^0.12.6",
+    "@types/node": "^26.6.5",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^9.1.2",
+    "playwright": "^1.64.1",
+    "prettier": "^3.9.10",
+    "typescript": "^5.5.4",
+    "typescript-eslint": "^8.71.2",
+    "vite": "^5.4.0",
+    "vitest": "^2.1.9"
+  }
+}

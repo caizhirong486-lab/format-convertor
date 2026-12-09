@@ -1,0 +1,8 @@
+# 全能格式转换 - robots.txt
+# {{SITE_URL}} 由构建注入（SITE_URL 环境变量）；部署前检查脚本会拦截残留占位
+
+User-agent: *
+Allow: /
+
+# 上线后可通过 https://search.google.com/search-console 提交验证
+Sitemap: {{SITE_URL}}/sitemap.xml
